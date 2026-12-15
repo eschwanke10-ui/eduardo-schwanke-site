@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Painel do consultório</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
+<meta name="theme-color" content="#12332F">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F3EFE6,#0C2320);--card:light-dark(#FFFDF8,#15342F);--ink:light-dark(#1A2422,#F3EFE6);--soft:light-dark(#56625D,#B3C0BA);--line:light-dark(#D9D3C5,#2B4C46);--forest:light-dark(#12332F,#091B18);--cta:light-dark(#12332F,#D9A06F);--ctatx:light-dark(#FBF9F4,#12211E);--cop:light-dark(#8F5729,#E0AC7E);--tint:light-dark(#EADFD0,#24453F);--bad:light-dark(#A3341F,#F2A08E)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;padding-bottom:84px;font-variant-numeric:lining-nums}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:30px}h3{font-size:17px;font-weight:600;margin:0}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:none;border-radius:10px;padding:8px 16px}
+button.go,a.go{background:var(--cta);color:var(--ctatx);border:0;font-weight:500}
+a.go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;padding:8px 16px;text-decoration:none}
+:focus-visible{outline:3px solid var(--cop);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+textarea{min-height:92px;resize:vertical}
+label{display:block;font-size:14px;color:var(--soft)}label>input,label>select,label>textarea{margin-top:4px;color:var(--ink);font-size:16px}
+header{background:var(--forest);color:#F3EFE6;padding:26px max(4vw,16px) 22px}
+.in{max-width:1240px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap}
+.top p{color:#C9D2CC}header .go{background:#D9A06F;color:#12211E}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:22px;border-top:1px solid #3A5953}
+.kpi div{padding:14px 14px 0 0}.kpi b{display:block;font:600 44px/1 "Cormorant Garamond",Georgia,serif}.kpi span{font-size:14px;color:#C9D2CC}
+.kpi .hot b{color:#E5B184}
+main.in{padding:26px 0;width:min(1240px,100% - 2*max(4vw,16px))}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px}
+nav button{border:0;flex:1;max-width:180px;padding:8px 4px;color:var(--soft);border-radius:10px}
+nav button[aria-current]{background:var(--tint);color:var(--ink);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.seg{display:flex;gap:4px;flex-wrap:wrap}.seg button{min-height:40px;padding:6px 12px;font-size:15px}.seg [aria-pressed=true]{background:var(--tint);font-weight:600;border-color:var(--cop)}
+.p{display:flex;width:100%;text-align:left;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:13px 15px;margin-bottom:9px}
+.av{flex:none;width:42px;height:42px;border-radius:50%;background:var(--tint);color:var(--cop);display:grid;place-items:center;font:600 23px/1 "Cormorant Garamond",serif}
+.p>span:nth-child(2){flex:1}.p b{font-weight:600;display:block}.p small{display:block;font-size:14px;color:var(--soft)}
+.tag{flex:none;font-size:14px;color:var(--cop);font-weight:500}.late{color:var(--bad)}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:24px;color:var(--soft)}
+.tk{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:4px 0}.tk>span{flex:1}.tk small{color:var(--soft);display:block;font-size:14px}
+.tk input{width:22px;min-height:22px;height:22px;flex:none;accent-color:var(--cop)}.tk.ok>span{text-decoration:line-through;color:var(--soft)}.tk button{border:0;color:var(--soft);padding:8px}
+#tf{display:grid;grid-template-columns:minmax(0,1fr) 130px auto;gap:8px;margin-bottom:10px}
+.board{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:14px}
+.col{flex:0 0 265px;scroll-snap-align:start;background:light-dark(#EAE4D7,#102B27);border-radius:14px;padding:13px;min-height:300px}
+.col.ov{outline:2px dashed var(--cop)}.col h3{display:flex;justify-content:space-between;margin-bottom:10px}.col .av{display:none}.col .p{padding:11px 13px;display:block}.col .tag{display:block;margin-top:4px}
+.steps{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:10px}.steps button{flex:1 0 150px;text-align:left;background:var(--card);line-height:1.3;padding:11px 14px}.steps [aria-pressed=true]{background:var(--forest);color:#F3EFE6}.steps small{display:block;font-size:14px;opacity:.85}
+.msgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;align-items:start}
+.m{background:var(--card);border-radius:14px;padding:15px}.m>p{color:var(--soft);font-size:15px}
+.bub{background:light-dark(#E1F0D8,#1E5144);border-radius:4px 14px 14px;padding:11px 13px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 auto}
+.br{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 34px;gap:12px;align-items:center;padding:5px 0}.br i{display:block;height:20px;background:var(--cop);border-radius:0 5px 5px 0;min-width:2px}.br b{text-align:right}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(560px,100%);max-width:none;height:100%;max-height:none;margin:0 0 0 auto;overflow-y:auto}dialog::backdrop{background:#0009}
+.d{padding:20px 20px 40px;display:grid;gap:16px}.dh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.w{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips button{min-height:38px;padding:5px 12px;font-size:15px;color:var(--ink)}.chips [aria-pressed=true]{background:var(--tint);border-color:var(--cop);font-weight:500}
+.next{background:var(--card);border-radius:16px;padding:16px}.next .bub{margin-top:12px}
+#toast{position:fixed;left:50%;bottom:92px;translate:-50%;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:9;max-width:92vw}
+.hist{font-size:15px;color:var(--soft);padding-left:18px;margin:6px 0}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.kpi span{font-size:13px;display:block;line-height:1.25;margin-top:4px}.kpi b{font-size:36px}.kpi div{padding-right:8px}.br{grid-template-columns:minmax(0,125px) minmax(0,1fr) 26px}header .go{width:100%}#tf{grid-template-columns:minmax(0,1fr) auto}#tf input{grid-column:1/-1}}
+#entrar{min-height:100vh;display:grid;place-items:center;background:#12332F;color:#F3EFE6;padding:24px;margin-bottom:-84px}#entrar form{width:min(380px,100%);display:grid;gap:14px}#entrar label{color:#C9D2CC}#entrar input{background:#FBF9F4;color:#1A2422}#entrar .go{background:#D9A06F;color:#12211E}#erro{color:#F2B8A8}
+.fora header,.fora main,.fora nav{display:none}
+#sair{border-color:#3A5953;color:#C9D2CC}
+</style></head><body class="fora">
+<section id="entrar" hidden><form id="lf"><h1>Painel do consultório</h1><label>E-mail<input id="le" type="email" autocomplete="username" required></label><label>Senha<input id="ls" type="password" autocomplete="current-password" required></label><p id="erro" role="alert"></p><button class="go">Entrar</button></form></section>
+<header><div class="in"><div class="top"><div><h1 id="ola">Painel do consultório</h1><p id="sub">Carregando os dados…</p></div><div class="row"><button class="go" data-a="novo">Cadastrar pessoa</button><button id="sair">Sair</button></div></div>
+<div class="kpi" id="kpi"></div></div></header>
+<main class="in" id="app"></main>
+<nav id="nav" aria-label="Telas"></nav>
+<dialog id="dlg" aria-label="Detalhes"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous"></script>
+<script>
+{
+const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const day=(n=0)=>{const d=new Date;d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const br=s=>s?s.slice(8,10)+'/'+s.slice(5,7):'';
+const ETAPAS=['Novo','Conversando','Viu o preço','Conversa marcada','Fechou','Agora não','Sem resposta'],FIM=['Fechou','Sem resposta'];
+const ORIG=['Questionário do site','Anúncio direto','Instagram','Indicação','Google','Ex-paciente','Outro'],OBJ=['Emagrecer','Ganhar massa','Saúde e disposição','Performance'],QD=['O quanto antes','Em até 30 dias','Só pesquisando'],QUEM=['Atendimento','Eduardo'];
+// trava: [nome, trechos da mensagem do site, pergunta, ponte]
+const TR=[
+['Fim de semana',['o fim de semana atrapalha'],'Você contou que vai bem durante a semana e o fim de semana atrapalha. Como costuma ser um sábado normal seu?','O plano já conta com a pizza, a saída e o churrasco. O Eduardo ajusta as refeições em volta dos seus compromissos, para você aproveitar sem perder o que fez na semana.'],
+['Culpa ao comer fora',['Sinto culpa quando como fora'],'Você contou que sente culpa quando come fora e acaba chutando o balde. Isso fica só naquela refeição ou vai até segunda?','Uma refeição fora do plano não estraga nada. O Eduardo combina com você o que fazer na refeição seguinte, sem culpa e sem passar fome para compensar.'],
+['Falta de doce e comida gostosa',['Sinto falta de doce'],'Você contou que sente falta de comida gostosa na dieta. Do que você não abre mão de jeito nenhum?','O que você gosta entra no plano, na quantidade certa para o seu objetivo. Tem paciente que come um docinho todo dia.'],
+['Comida sem graça',['comida saudável sem graça'],'Você contou que enjoa rápido da comida saudável. O que você costumava comer quando tentou fazer dieta?','O plano tem variedade, trocas e receitas com tempero de verdade, sempre em cima do que você gosta.'],
+['Come no olhômetro',['Como no olhômetro'],'Você contou que come limpo, no olhômetro, e não vê evolução. Já chegou a seguir quantidades certas alguma vez?','O Eduardo calcula o que o seu corpo precisa e te entrega tudo pronto no aplicativo. Você não precisa fazer conta nenhuma.'],
+['Não sabe quanto comer',['Não sei quanto de proteína'],'Você contou que não sabe quanto precisa comer. Como é um dia normal de comida seu, do café até a janta?','O Eduardo calcula o que o seu corpo precisa e te entrega tudo pronto no aplicativo. Você não precisa fazer conta nenhuma.'],
+['Rotina corrida',['Minha rotina é corrida'],'Você contou que a rotina é corrida. Em qual refeição do dia costuma desandar?','O plano é montado em cima da sua agenda, com opções rápidas e trocas para o dia que sai do combinado.'],
+['Sem tempo de cozinhar',['paciência pra cozinhar'],'Você contou que tem pouco tempo para cozinhar. Em qual refeição isso pesa mais?','O plano tem preparos rápidos e opções que nem precisam de fogão.'],
+['Sono ruim',['Durmo mal','Meu sono é irregular'],'Você contou que o sono não anda bom. Em que hora do dia bate mais cansaço ou vontade de besteira?','O Eduardo olha além do prato. Ele organiza os horários e as refeições para o dia render, mesmo quando a noite não foi boa.'],
+['Fome o dia todo',['muita fome e vontade de beliscar'],'Você contou que sente muita fome ao longo do dia. Em que hora aperta mais?','O Eduardo monta refeições que sustentam justamente na hora em que a fome aperta.'],
+['Suplemento por conta própria',['suplementos por conta','Gasto com suplementos'],'Você contou que usa suplemento por conta própria. Quais você toma hoje?','O Eduardo revisa o que você usa, corta o que não faz falta e deixa só o que serve para o seu objetivo.'],
+['Ainda não treina',['Ainda não treino'],'Você contou que ainda não treina. Tem vontade de começar ou prefere cuidar só da alimentação agora?','O plano é feito para a sua realidade de hoje. Se quiser começar a treinar depois, ele se ajusta.'],
+['Faltou ajuda nas dúvidas',['me faltou ajuda'],'Você contou que ficou sem ajuda nas outras tentativas. O que aconteceu da última vez?','Aqui você tem o WhatsApp aberto para dúvidas e um retorno toda semana.'],
+['Desanimou no caminho',['desanimei no meio'],'Você contou que desanimou no meio do caminho. O que aconteceu da última vez?','Toda semana o Eduardo vê como foi e ajusta com você, para um desânimo não virar desistência.'],
+['Só teve dieta pronta',['só segui dietas prontas'],'Você contou que só seguiu dieta pronta até hoje. O que não encaixava na sua rotina?','Aqui o plano é montado junto com você, com o que você gosta e no horário que você tem.']];
+const PASSOS=[['abrir','1. Abrir','Responde e faz 1 pergunta'],['ponte','2. Ligar','Da trava ao acompanhamento'],['preco','3. Convidar','Valor ou 15 minutos'],['ret','4. Voltar','Depois de 1, 3 e 7 dias'],['duvida','Dúvidas','Caro, vai pensar, online'],['outros','Outros casos','Anúncio, Instagram, saúde']];
+const MS=[
+['abrir','abrir','Abertura do questionário','A pessoa perguntou como funciona. Responda isso primeiro e faça só uma pergunta.','Oi, {nome}! Aqui é {atendente}, da equipe do Nutri Eduardo 😊 Já li o seu diagnóstico.\n\nRespondendo a sua pergunta: é um acompanhamento. O Eduardo monta o plano junto com você, ajusta toda semana e deixa o WhatsApp aberto para dúvidas. Pode ser presencial, em Curitiba, ou online.\n\n{pergunta}'],
+['ponte','ponte','Ponte e formato','Mostre que entendeu, com as palavras da pessoa.','Entendi, {nome}. É bem isso que o Eduardo trabalha no acompanhamento. {ponte}\n\nVocê prefere presencial, aqui em Curitiba, ou online?'],
+['saude','ponte','Saúde','Se a resposta for sim, passe para o Eduardo.','Tem alguma questão de saúde ou remédio que o Eduardo precise saber?'],
+['valor','preco','Valores','Para quem perguntou o preço ou quer começar logo. Valores de 2026.','São três opções, {nome}:\n• Semestral: 6x de R$ 279 ou R$ 1.590 à vista\n• Trimestral: 3x de R$ 329 ou R$ 937 à vista\n• Mensal: R$ 429\n\nPelo que você me contou, eu iria no semestral, porque dá tempo de ajustar e de manter. Qual fica melhor para você?'],
+['conversa','preco','Conversa de 15 minutos','Para quem está em dúvida ou tem um caso mais complexo.','Faz sentido você tirar essas dúvidas direto com o Eduardo, {nome}. É uma conversa de 15 minutos, sem compromisso. Tenho {horarios}. Qual fica melhor?'],
+['fechar','preco','Fechamento','Depois que a pessoa escolheu o plano.','Que bom, {nome}! Para garantir a sua vaga, é só fazer o pagamento por aqui: {link}\n\nAssim que cair, eu já marco a sua primeira consulta e te mando o questionário inicial.'],
+['r1','ret','1 dia depois','Primeiro retorno, puxando o assunto da pessoa.','Oi, {nome}! Fiquei pensando no que você me contou sobre {assunto}. Conseguiu ver a minha mensagem?'],
+['r3','ret','3 dias depois','Ofereça algo concreto.','Oi, {nome}! O Eduardo tem horário esta semana para uma conversa rápida de 15 minutos, sem compromisso. Quer que eu separe um para você?'],
+['r7','ret','7 dias depois','A última. Depois dela, pare.','Oi, {nome}! Não vou mais te incomodar por aqui 😊 Quando quiser retomar, é só mandar um oi.'],
+['lembrar','ret','Lembrete da conversa','No dia da conversa marcada.','Oi, {nome}! Passando para confirmar a sua conversa com o Eduardo hoje. Está tudo certo para você?'],
+['retomar','ret','Retomar quem pediu tempo','Para quem estava só pesquisando.','Oi, {nome}! Tudo bem? Você tinha me falado que estava pesquisando. Como está a questão de {assunto} por aí?'],
+['caro','duvida','Achou caro','Se for mesmo o valor, ofereça a Consultoria.','Entendo, {nome}. São consultas todo mês, avaliação, ajustes toda semana e WhatsApp aberto, por R$ 279 por mês no semestral. O que pesou mais: o valor ou a dúvida se vai funcionar para você?'],
+['consultoria','duvida','Consultoria online','Para quem não consegue investir no acompanhamento.','Tem uma opção mais em conta, {nome}: a Consultoria online, sem consulta. Fica em 6x de R$ 129 ou 3x de R$ 169. Quer que eu te explique o que entra?'],
+['pensar','duvida','Vai pensar','Descubra o motivo, sem pressionar.','Claro, {nome}! Só para eu te ajudar: o que ficou te segurando, o valor, o tempo ou se vai funcionar para você?'],
+['casa','duvida','Vai falar em casa','','Claro! Posso te mandar um resumo do que inclui e dos valores, para vocês verem juntos?'],
+['tempo','duvida','Não tem tempo','','Por isso o plano é montado em cima da sua rotina, e não o contrário. E dá para fazer tudo online.'],
+['tentei','duvida','Já tentou de tudo','','Faz sentido estar com um pé atrás. A diferença é o acompanhamento de perto: o Eduardo ajusta toda semana com base no que você responde, em vez de entregar uma dieta e sumir.'],
+['online','duvida','Funciona online?','','Funciona, sim. A consulta é por vídeo, e o retorno da semana e as dúvidas são pelo WhatsApp.'],
+['mes','duvida','Quer só um mês','','Dá, sim: o mensal é R$ 429. No semestral o mês sai por R$ 279 e dá tempo de ajustar e manter. Qual combina mais com o seu momento?'],
+['auto','outros','Saudação automática','Para colocar no WhatsApp Business no lugar da atual.','Oi! Aqui é a equipe do Nutri Eduardo 😊 Recebi sua mensagem e já vou ler com calma. Te respondo por aqui em seguida.'],
+['anuncio','outros','Veio direto do anúncio','','Oi! Aqui é {atendente}, da equipe do Nutri Eduardo 😊 Que bom que você chamou! Qual é o seu principal objetivo hoje?'],
+['quiz','outros','Convidar para o questionário','Quando a pessoa responde muito curto.','Para eu entender melhor o seu caso, responde o nosso diagnóstico gratuito? Leva menos de 2 minutos, e no final você me manda o resultado por aqui: https://nutrieduardoschwanke.com.br'],
+['insta','outros','Veio do Instagram','','Oi! Aqui é {atendente}, da equipe do Nutri Eduardo 😊 O que te fez chamar hoje?'],
+['passar','outros','Passar para o Eduardo','Doença, gestação, remédio, menor de 18, reclamação ou desconto.','Boa pergunta, {nome}. Isso o próprio Eduardo te responde com mais cuidado. Já passei para ele, e ele te chama por aqui.']];
+const ASS={'Fim de semana':'o fim de semana','Sono ruim':'o sono','Rotina corrida':'a rotina corrida','Come no olhômetro':'as quantidades','Não sabe quanto comer':'as quantidades'};
+let db,L=[],T=[],C={},O={},tela='hoje',filtro='Todos',passo='abrir',quemMsg='',busca='',aberto=null,escolha='',pronto=false;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)};
+const save=async(fn,ok)=>{if(!db){toast('Sem conexão com os dados');return false}try{await fn();if(ok)toast(ok);return true}catch(e){toast('Não salvou. Tente de novo.');return false}};
+const trava=l=>TR.find(t=>(l?.travas||[]).includes(t[0]));
+const txt=(id,l)=>{const m=MS.find(x=>x[0]===id),t=trava(l),assunto=t?(ASS[t[0]]||'a sua alimentação'):'o seu objetivo';
+ return (O[id]||m[4]).replace(/\{(\w+)\}/g,(_,k)=>({nome:l?.nome?.split(' ')[0]||'[nome]',atendente:C.atendente||'[seu nome]',horarios:C.horarios||'[dia e hora] ou [dia e hora]',link:C.link||'[link de pagamento]',pergunta:t?t[2]:'Me conta: o que mais te atrapalha hoje?',ponte:t?t[3]:'O plano é montado em cima da sua rotina.',assunto}[k]??'{'+k+'}'))};
+const fone=f=>{let d=String(f||'').replace(/\D/g,'').replace(/^0+/,'');return d.length<10?'':d.length<=11?'55'+d:d};
+const wa=(l,t)=>'https://wa.me/'+fone(l.fone)+(t?'?text='+encodeURIComponent(t):'');
+const sug=l=>l.etapa==='Fechou'?'fechar':l.etapa==='Agora não'?'retomar':l.etapa==='Conversa marcada'?'lembrar':l.espera?['r1','r3','r7'][l.ret||0]||'r7':l.etapa==='Novo'?(l.origem==='Questionário do site'?'abrir':l.origem==='Instagram'?'insta':'anuncio'):l.etapa==='Viu o preço'?'fechar':(l.passo||0)>=2?'valor':'ponte';
+const devido=l=>!FIM.includes(l.etapa)&&(!l.prox||l.prox<=day());
+const pes=l=>{const late=l.prox&&l.prox<day()&&!FIM.includes(l.etapa),q=!l.prox?(FIM.includes(l.etapa)?'':'Sem data'):l.prox===day()?'Hoje':br(l.prox);
+ return `<button class="p" draggable="true" data-a="abrir" data-id="${E(l.id)}"><span class="av">${E((l.nome||'?')[0])}</span><span><b>${E(l.nome)}</b><small>${E(tela==='funil'?(l.travas||[])[0]||l.origem||'':MS.find(m=>m[0]===sug(l))[2]+' · '+l.etapa)}</small></span><span class="tag${late?' late':''}">${late?'Atrasado · ':''}${q}</span></button>`};
+const opt=(a,v,vazio)=>(vazio?`<option value="">${vazio}</option>`:'')+a.map(x=>`<option${x===v?' selected':''}>${E(x)}</option>`).join('');
+const barras=(a)=>{const m=Math.max(1,...a.map(x=>x[1]));return a.map(([n,v])=>`<div class="br"><span>${E(n)}</span><i style="width:${v/m*100}%"></i><b>${v}</b></div>`).join('')};
+const conta=(a,f)=>a.map(n=>[n,L.filter(l=>f(l,n)).length]);
+function draw(){
+ const h=L.filter(devido),mes=day().slice(0,7);
+ $('#sub').textContent=pronto?(h.length?h.length+(h.length===1?' pessoa espera':' pessoas esperam')+' uma mensagem hoje.':'Ninguém esperando. Tudo em dia.'):'Carregando os dados…';
+ $('#kpi').innerHTML=[['Chamar hoje',h.length,1],['Novos em 7 dias',L.filter(l=>l.criado>=day(-6)).length],['Em conversa',L.filter(l=>['Conversando','Viu o preço','Conversa marcada'].includes(l.etapa)).length],['Fecharam no mês',L.filter(l=>l.etapa==='Fechou'&&(l.fechou||'').startsWith(mes)).length]].map(k=>`<div class="${k[2]?'hot':''}"><b>${k[1]}</b><span>${k[0]}</span></div>`).join('');
+ $('#nav').innerHTML=[['hoje','Hoje'],['funil','Funil'],['mensagens','Mensagens'],['numeros','Números']].map(n=>`<button data-a="tela" data-v="${n[0]}"${tela===n[0]?' aria-current="page"':''}>${n[1]}</button>`).join('');
+ const act=document.activeElement,fid=act&&$('#app').contains(act)?act.id:'',val=fid&&'value'in act?act.value:null,tq=$('#tq')?.value,tn=$('#tn')?.value;
+ const sx=$('.board')?.scrollLeft;
+ $('#app').innerHTML=({hoje,funil,mensagens,numeros})[tela]();
+ if(sx&&$('.board'))$('.board').scrollLeft=sx;
+ if(tn&&$('#tn')){$('#tn').value=tn;$('#tq').value=tq}
+ if(fid&&$('#'+fid)){const n=$('#'+fid);if(val!==null)n.value=val;n.focus({preventScroll:true})}
+}
+function hoje(){const f=l=>filtro==='Todos'||l.quem===filtro,a=L.filter(l=>devido(l)&&f(l)).sort((x,y)=>(x.prox||'')<(y.prox||'')?-1:1),b=L.filter(l=>!devido(l)&&!FIM.includes(l.etapa)&&f(l)).sort((x,y)=>x.prox<y.prox?-1:1).slice(0,6);
+ return `<div class="two"><section><div class="hd"><h2>Chamar hoje</h2><div class="seg">${['Todos',...QUEM].map(q=>`<button data-a="filtro" data-v="${q}" aria-pressed="${q===filtro}">${q}</button>`).join('')}</div></div>${a.map(pes).join('')||`<div class="empty">${L.length?'Ninguém para chamar agora.':'Cadastre a primeira pessoa no botão lá em cima. Dá para colar a mensagem do WhatsApp e o painel preenche sozinho.'}</div>`}${b.length?`<h3 style="margin:22px 0 10px">Próximos dias</h3>`+b.map(pes).join(''):''}</section>
+ <section><div class="hd"><h2>Tarefas</h2></div><form id="tf"><input id="tn" aria-label="Nova tarefa" placeholder="O que precisa ser feito?" required><select id="tq" aria-label="Quem faz">${opt(QUEM)}</select><button class="go">Incluir</button></form>${T.filter(t=>filtro==='Todos'||t.quem===filtro).sort((a,b)=>!!a.ok-!!b.ok).map(t=>`<div class="tk${t.ok?' ok':''}"><input type="checkbox" id="t-${E(t.id)}" data-tk="${E(t.id)}"${t.ok?' checked':''} aria-label="Concluir"><span>${E(t.texto)}<small>${E(t.quem)}</small></span><button data-a="deltk" data-id="${E(t.id)}" aria-label="Apagar tarefa">✕</button></div>`).join('')||'<p class="empty">Nenhuma tarefa. Escreva aqui o que um precisa deixar para o outro.</p>'}</section></div>`}
+function funil(){const b=busca.toLowerCase();return `<div class="hd"><h2>Funil</h2><input id="bus" type="search" style="max-width:280px" placeholder="Buscar por nome" aria-label="Buscar por nome" value="${E(busca)}"></div><div class="board">${ETAPAS.map(e=>{const a=L.filter(l=>l.etapa===e&&(l.nome||'').toLowerCase().includes(b));return `<section class="col" data-e="${e}"><h3>${e}<span>${a.length}</span></h3>${a.map(pes).join('')}</section>`}).join('')}</div>`}
+function mensagens(){const l=L.find(x=>x.id===quemMsg);return `<div class="hd"><h2>Mensagens</h2><select id="qm" style="max-width:280px" aria-label="Preencher para quem"><option value="">Preencher com o nome de…</option>${L.filter(x=>!FIM.includes(x.etapa)).map(x=>`<option value="${E(x.id)}"${x.id===quemMsg?' selected':''}>${E(x.nome)}</option>`).join('')}</select></div>
+ <div class="steps">${PASSOS.map(p=>`<button data-a="passo" data-v="${p[0]}" aria-pressed="${p[0]===passo}"><b>${p[1]}</b><small>${p[2]}</small></button>`).join('')}</div>
+ <div class="msgs">${MS.filter(m=>m[1]===passo).map(m=>`<article class="m"><h3>${m[2]}</h3><p>${m[3]}</p><div class="bub">${E(txt(m[0],l))}</div><div class="row"><button class="go" data-a="copiar" data-v="${m[0]}">Copiar</button><button data-a="edmsg" data-v="${m[0]}">Editar texto</button></div></article>`).join('')}</div>
+ ${passo==='abrir'||passo==='ponte'?`<h3 style="margin:28px 0 12px">${passo==='abrir'?'Uma pergunta para cada trava':'Uma ponte para cada trava'}</h3><div class="msgs">${TR.map(t=>`<article class="m"><h3>${t[0]}</h3><div class="bub">${t[passo==='abrir'?2:3]}</div></article>`).join('')}</div>`:''}
+ <section class="m" style="margin-top:28px"><h3>O que entra sozinho nas mensagens</h3><form id="cf" class="g" style="margin-top:12px"><label>Nome de quem atende<input id="c1" name="atendente" value="${E(C.atendente)}"></label><label>Horários para a conversa de 15 min<input id="c2" name="horarios" placeholder="terça às 18h ou quinta às 12h" value="${E(C.horarios)}"></label><label class="w">Link de pagamento<input id="c3" name="link" value="${E(C.link)}"></label><button class="go w">Salvar</button></form></section>`}
+function numeros(){const n=L.length,f=L.filter(l=>l.etapa==='Fechou').length,per=L.filter(l=>l.motivo);
+ return `<div class="hd"><h2>${n?(f?`${f} de ${n} fecharam`:`${n} ${n===1?'pessoa cadastrada':'pessoas cadastradas'}, nenhum fechamento ainda`):'Os números aparecem com os cadastros'}</h2></div><div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))"><section class="m"><h3>Onde cada um está</h3>${barras(conta(ETAPAS,(l,e)=>l.etapa===e))}</section><section class="m"><h3>O que mais trava</h3>${barras(conta(TR.map(t=>t[0]),(l,t)=>(l.travas||[]).includes(t)).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,8))||'<p>Sem dados ainda.</p>'}</section><section class="m"><h3>De onde vieram</h3>${barras(conta(ORIG,(l,o)=>l.origem===o))}</section><section class="m"><h3>De onde vieram os que fecharam</h3>${f?barras(conta(ORIG,(l,o)=>l.origem===o&&l.etapa==='Fechou').filter(x=>x[1])):'<p>Aparece no primeiro fechamento.</p>'}${per.length?'<h3 style="margin-top:18px">Por que não fecharam</h3>'+per.map(l=>`<p>${E(l.nome)}: ${E(l.motivo)}</p>`).join(''):''}</section></div>`}
+const campos=l=>`<div class="g"><label>Nome<input id="f-nome" data-f="nome" value="${E(l.nome)}"></label><label>WhatsApp com DDD<input id="f-fone" data-f="fone" type="tel" value="${E(l.fone)}"></label><label>Origem<select id="f-origem" data-f="origem">${opt(ORIG,l.origem,'Escolher')}</select></label><label>Com quem está<select id="f-quem" data-f="quem">${opt(QUEM,l.quem)}</select></label><label>Objetivo<select id="f-objetivo" data-f="objetivo">${opt(OBJ,l.objetivo,'Escolher')}</select></label><label>Quer começar<select id="f-quando" data-f="quando">${opt(QD,l.quando,'Escolher')}</select></label><div class="w"><label>O que trava</label><div class="chips">${TR.map(t=>`<button type="button" data-a="trava" data-v="${t[0]}" aria-pressed="${(l.travas||[]).includes(t[0])}">${t[0]}</button>`).join('')}</div></div><label class="w">Anotações<textarea id="f-notas" data-f="notas">${E(l.notas)}</textarea></label></div>`;
+let N;
+function novo(){N={travas:[],quem:'Atendimento',etapa:'Novo'};aberto='novo';$('#dlg').innerHTML=`<div class="d"><div class="dh"><h2>Cadastrar pessoa</h2><button data-a="fechar">Fechar</button></div><div class="next"><label>Cole aqui a mensagem que a pessoa mandou pelo site<textarea id="cola" placeholder="Oi, Eduardo! Aqui é…"></textarea></label><p style="color:var(--soft);font-size:15px;margin-top:8px">O painel preenche nome, objetivo, travas e quando quer começar. Se não veio do site, preencha abaixo.</p></div><div id="fs">${campos(N)}</div><button class="go" data-a="criar">Salvar pessoa</button></div>`;$('#dlg').open||$('#dlg').showModal()}
+function ler(s){const r={travas:[]},m=s.match(/Aqui é ([^.\n]+)\./);if(m)r.nome=m[1].trim();
+ const o=[['Emagrecer','emagrecer e secar'],['Ganhar massa','ganhar massa muscular e'],['Saúde e disposição','melhorar minha disposição'],['Performance','minha performance']].find(x=>s.includes(x[1]));if(o)r.objetivo=o[0];
+ r.travas=TR.filter(t=>t[1].some(k=>s.includes(k))).map(t=>t[0]);
+ const q=s.includes('o quanto antes')?0:s.includes('próximos 30 dias')?1:s.includes('Ainda estou pesquisando')?2:-1;if(q>=0)r.quando=QD[q];
+ const n=s.match(/nota (\d+) de 10/);if(n)r.nota=+n[1];if(s.includes('diagnóstico no seu site'))r.origem=ORIG[0];return r}
+function ficha(id){const l=L.find(x=>x.id===id);if(!l)return;if(aberto!==id)escolha='';aberto=id;const s=escolha||sug(l),t=txt(s,l);
+ $('#dlg').innerHTML=`<div class="d"><div class="dh"><div><h2>${E(l.nome)}</h2><p style="color:var(--soft)">${E([l.quando,l.investe&&'investe '+l.investe.toLowerCase(),l.nota!=null&&'nota '+l.nota].filter(Boolean).join(' · '))}</p></div><button data-a="fechar">Fechar</button></div>
+ <div class="g"><label>Etapa<select id="f-etapa" data-f="etapa">${opt(ETAPAS,l.etapa)}</select></label><label>Próximo contato<input id="f-prox" type="date" data-f="prox" value="${E(l.prox)}"></label>${l.etapa==='Fechou'?`<label class="w">Plano fechado<select id="f-plano" data-f="plano">${opt(['Semestral','Trimestral','Mensal','Consultoria'],l.plano,'Escolher')}</select></label>`:''}${['Agora não','Sem resposta'].includes(l.etapa)?`<label class="w">Por que não fechou<select id="f-motivo" data-f="motivo">${opt(['Preço','Tempo','Só pesquisando','Fechou com outro','Parou de responder','Outro'],l.motivo,'Escolher')}</select></label>`:''}</div>
+ <div class="next"><label>Próxima mensagem<select id="esc">${MS.map(m=>`<option value="${m[0]}"${m[0]===s?' selected':''}>${m[2]}</option>`).join('')}</select></label><div class="bub" id="bub">${E(t)}</div><div class="row">${fone(l.fone)?`<a class="go" target="_blank" rel="noopener" href="${E(wa(l,t))}">Abrir no WhatsApp</a>`:'<button data-a="pedefone">Colocar o telefone</button>'}<button data-a="copiar" data-v="${s}">Copiar</button></div>
+ <div class="row" style="margin-top:8px"><button data-a="enviei" data-v="${s}">Já enviei</button>${l.espera?'<button data-a="respondeu">A pessoa respondeu</button>':''}</div></div>
+ <div id="fs">${campos(l)}</div>${(l.hist||[]).length?`<div><h3>Histórico</h3><ul class="hist">${[...l.hist].reverse().map(h=>`<li>${E(br(h.d))}: ${E(h.t)}</li>`).join('')}</ul></div>`:''}<button data-a="apagar" style="color:var(--bad)">Apagar pessoa</button></div>`;
+ $('#dlg').open||$('#dlg').showModal()}
+const up=async(id,p,ok)=>{const l=L.find(x=>x.id===id);const r=await save(()=>db.doc('leads/'+id).update(p),ok);if(r&&l)Object.assign(l,p);draw();return r};
+const log=(l,t)=>[...(l.hist||[]),{d:day(),t}].slice(-30);
+const etapa=(l,v)=>({etapa:v,hist:log(l,'Etapa: '+v),...(v==='Fechou'?{fechou:day(),prox:'',espera:false}:v==='Sem resposta'?{prox:'',espera:false}:v==='Agora não'?{prox:day(15),espera:false}:v==='Conversa marcada'?{quem:'Eduardo',espera:false}:{})});
+document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v,id=b.dataset.id,l=L.find(x=>x.id===aberto);
+ if(a==='tela'){tela=v;location.hash=v;draw();scrollTo(0,0)}
+ if(a==='filtro'){filtro=v;draw()}if(a==='passo'){passo=v;draw()}
+ if(a==='novo')novo();if(a==='abrir')ficha(id);if(a==='fechar')$('#dlg').close();
+ if(a==='pedefone')$('#f-fone').focus();
+ if(a==='copiar'){try{await navigator.clipboard.writeText(txt(v,$('#dlg').open?l:L.find(x=>x.id===quemMsg)));toast('Mensagem copiada')}catch{toast('Selecione o texto e copie')}}
+ if(a==='trava'){const o=aberto==='novo'?N:l,s=new Set(o.travas||[]);s.has(v)?s.delete(v):s.add(v);b.setAttribute('aria-pressed',s.has(v));const travas=[...s];if(aberto==='novo')N.travas=travas;else{await up(aberto,{travas});$('#bub').textContent=txt($('#esc').value,l)}}
+ if(a==='criar'){N.nome=$('#f-nome').value.trim();if(!N.nome){toast('Escreva o nome');$('#f-nome').focus();return}for(const c of document.querySelectorAll('#fs [data-f]'))N[c.dataset.f]=c.value;b.disabled=true;const nid='l'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),d={...N,criado:day(),prox:day(),ret:0,passo:0,espera:false,hist:[{d:day(),t:'Cadastro'}]};
+  if(await save(()=>db.doc('leads/'+nid).set(d),'Pessoa cadastrada')){if(!L.some(x=>x.id===nid))L.push({id:nid,...d});draw();ficha(nid)}else b.disabled=false}
+ if(a==='enviei'){const p={hist:log(l,'Enviou: '+MS.find(m=>m[0]===v)[2])};
+  if(v==='r7')Object.assign(p,{etapa:'Sem resposta',prox:'',espera:false,motivo:l.motivo||'Parou de responder'});
+  else if(v==='r1'||v==='r3')Object.assign(p,{espera:true,ret:v==='r1'?1:2,prox:day(v==='r1'?2:4)});
+  else if(v==='lembrar')Object.assign(p,{prox:day(1)});
+  else if(v==='passar')Object.assign(p,{quem:'Eduardo',prox:day()});
+  else Object.assign(p,{espera:true,ret:0,prox:day(1),etapa:v==='valor'?'Viu o preço':['Novo','Agora não'].includes(l.etapa)?'Conversando':l.etapa,passo:v==='ponte'?2:Math.max(l.passo||0,1)});
+  escolha='';if(await up(aberto,p,p.prox?'Anotado. Volta em '+br(p.prox):'Anotado'))ficha(aberto)}
+ if(a==='respondeu'){escolha='';if(await up(aberto,{espera:false,ret:0,prox:day(),hist:log(l,'A pessoa respondeu')},'Anotado'))ficha(aberto)}
+ if(a==='apagar'){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Toque de novo para apagar de vez';return}if(await save(()=>db.doc('leads/'+aberto).delete(),'Pessoa apagada')){L=L.filter(x=>x.id!==aberto);$('#dlg').close();draw()}}
+ if(a==='deltk')save(()=>db.doc('tarefas/'+id).delete());
+ if(a==='edmsg'){aberto=null;const m=MS.find(x=>x[0]===v);$('#dlg').innerHTML=`<div class="d"><div class="dh"><h2>${m[2]}</h2><button data-a="fechar">Fechar</button></div><label>Texto<textarea id="mt" rows="12">${E(O[v]||m[4])}</textarea></label><p style="color:var(--soft)">O que está entre chaves, como {nome} e {pergunta}, é trocado sozinho.</p><div class="row"><button class="go" data-a="svmsg" data-v="${v}">Salvar para os dois</button><button data-a="orig" data-v="${v}">Voltar ao original</button></div></div>`;$('#dlg').showModal()}
+ if(a==='orig')$('#mt').value=MS.find(x=>x[0]===v)[4];
+ if(a==='svmsg'){const texto=$('#mt').value;if(await save(()=>db.doc('mensagens/'+v).set({texto}),'Texto salvo')){O[v]=texto;$('#dlg').close();draw()}}
+});
+document.addEventListener('change',async ev=>{const e=ev.target;
+ if(e.dataset.tk){save(()=>db.doc('tarefas/'+e.dataset.tk).update({ok:e.checked}));return}
+ if(e.id==='qm'){quemMsg=e.value;draw();return}
+ if(e.id==='esc'){escolha=e.value;ficha(aberto);$('#esc').focus();return}
+ const f=e.dataset.f;if(!f)return;if(aberto==='novo'){N[f]=e.value;return}
+ const l=L.find(x=>x.id===aberto);if(!l)return;if(f==='nome'&&!e.value.trim()){e.value=l.nome;return}
+ if(await up(aberto,f==='etapa'?etapa(l,e.value):{[f]:e.value},'Salvo')){if(f==='etapa'||f==='fone'){escolha='';ficha(aberto)}}
+});
+document.addEventListener('input',ev=>{if(ev.target.id==='bus'){busca=ev.target.value;draw()}
+ if(ev.target.id==='cola'){for(const c of document.querySelectorAll('#fs [data-f]'))N[c.dataset.f]=c.value;const r=ler(ev.target.value);Object.assign(N,r);$('#fs').innerHTML=campos(N);if(r.nome)toast('Preenchi com a mensagem. Falta o telefone.')}});
+document.addEventListener('submit',async ev=>{ev.preventDefault();
+ if(ev.target.id==='tf'){const t=$('#tn').value.trim();if(!t)return;const q=$('#tq').value;if(await save(()=>db.doc('tarefas/t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)).set({texto:t,quem:q,ok:false,criado:day()}),'Tarefa incluída')&&$('#tn'))$('#tn').value=''}
+ if(ev.target.id==='cf'){const d=Object.fromEntries(new FormData(ev.target));if(await save(()=>db.doc('config/geral').set(d),'Salvo para os dois')){C=d;draw()}}});
+let drag;document.addEventListener('dragstart',e=>{drag=e.target.dataset?.id;e.dataTransfer?.setData('text/plain',drag||'')});
+document.addEventListener('dragover',e=>{const c=e.target.closest?.('.col');document.querySelectorAll('.ov').forEach(x=>x!==c&&x.classList.remove('ov'));if(c){e.preventDefault();c.classList.add('ov')}});
+document.addEventListener('drop',e=>{const c=e.target.closest?.('.col'),l=L.find(x=>x.id===drag);if(!c||!l)return;e.preventDefault();c.classList.remove('ov');if(l.etapa!==c.dataset.e)up(l.id,etapa(l,c.dataset.e),'Salvo')});
+$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
+$('#dlg').addEventListener('close',()=>{aberto=null;escolha=''});
+const rota=()=>{const h=location.hash.slice(1);if(['hoje','funil','mensagens','numeros'].includes(h)&&h!==tela){tela=h;draw()}};addEventListener('hashchange',rota);
+rota();draw();
+const sb=supabase.createClient("https://ufiygqokgvixzerhawpc.supabase.co","sb_publishable_zxpYTyWnUOsR3Eo3L9zeig_aozRwPUl");
+const aviso=t=>{$('#sub').textContent=t},ouv={leads:[],tarefas:[],mensagens:[],config:[]};
+const ok=r=>{if(r.error)throw r.error;return r.data},vazio=d=>Object.fromEntries(Object.entries(d).filter(([k])=>k!=='id').map(([k,v])=>[k,v===''?null:v]));
+const snap=(id,r)=>({id,exists:!!r,data:()=>r});
+const ler1=async t=>{let a=[],p;do{p=ok(await sb.from(t).select('*').order('id').range(a.length,a.length+999));a=a.concat(p)}while(p.length===1000);ouv[t].forEach(f=>f(a))};
+const recarrega=t=>{clearTimeout(recarrega[t]);recarrega[t]=setTimeout(()=>ler1(t).catch(()=>toast('Sem internet. Os dados podem estar desatualizados.')),150)};
+const base={doc:p=>{const[t,id]=p.split('/');return{
+ set:async d=>{ok(await sb.from(t).upsert({id,...vazio(d)}));recarrega(t)},
+ update:async d=>{if(!ok(await sb.from(t).update(vazio(d)).eq('id',id).select('id')).length)throw Error('não existe');recarrega(t)},
+ delete:async()=>{ok(await sb.from(t).delete().eq('id',id));recarrega(t)},
+ onSnapshot:f=>ouv[t].push(a=>f(snap(id,a.find(r=>r.id===id))))}},
+ collection:t=>({onSnapshot:f=>ouv[t].push(a=>f({docs:a.map(r=>snap(r.id,r))}))})};
+base.collection('leads').onSnapshot(s=>{L=s.docs.map(d=>({...d.data()}));pronto=true;draw()});
+base.collection('tarefas').onSnapshot(s=>{T=s.docs.map(d=>({...d.data()}));draw()});
+base.collection('mensagens').onSnapshot(s=>{O=Object.fromEntries(s.docs.map(d=>[d.id,d.data().texto]));draw()});
+base.doc('config/geral').onSnapshot(s=>{C=s.exists?s.data():{};draw()});
+let canal;
+async function entrou(){
+ const eq=await sb.from('equipe').select('email');
+ if(!eq.error&&!eq.data.length){await sb.auth.signOut();$('#erro').textContent='Este e-mail não tem acesso ao painel.';return}
+ db=base;$('#entrar').hidden=true;document.body.classList.remove('fora');
+ const r=await Promise.allSettled(Object.keys(ouv).map(ler1));
+ if(r.some(x=>x.status==='rejected'))aviso('Não consegui carregar tudo. Confira a internet e abra de novo.');
+ canal??=sb.channel('painel').on('postgres_changes',{event:'*',schema:'public'},m=>ouv[m.table]&&recarrega(m.table)).subscribe();
+}
+function saiu(){db=null;L=[];T=[];C={};O={};pronto=false;if(canal){sb.removeChannel(canal);canal=null}$('#dlg').open&&$('#dlg').close();draw();document.body.classList.add('fora');$('#entrar').hidden=false}
+let dentro=null;
+sb.auth.onAuthStateChange((_,s)=>{const u=s?.user?.id||null;if(u===dentro&&(u||!$('#entrar').hidden))return;dentro=u;setTimeout(()=>u?entrou():saiu())});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&db)Object.keys(ouv).forEach(recarrega)});
+$('#sair').onclick=()=>sb.auth.signOut();
+$('#lf').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;$('#erro').textContent='';
+ try{const{error}=await sb.auth.signInWithPassword({email:$('#le').value.trim().toLowerCase(),password:$('#ls').value});
+ if(error)$('#erro').textContent=error.message?.includes('Invalid')?'E-mail ou senha incorretos.':'Não consegui entrar. Confira a internet.';else $('#ls').value=''}finally{b.disabled=false}});
+}
+</script></body></html>
